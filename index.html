@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/png" href="icon.png" />
+		<link rel="stylesheet" href="w3.css" />
+		<link rel="stylesheet" href="mycss.css" />
+		<title>Correction Interface</title>
+	</head>
+
+	<body class="fond_ecran">
+		<!--  -->
+		<div class="w3-container w3-center my-title">
+			<h1>Correction Interface Web</h1>
+		</div>
+
+		<!-- main content -->
+		<main>
+			<section class="w3-container w3-row w3-margin-bottom">
+				<!-- article SerialPort -->
+				<article class="w3-third w3-container">
+					<div class=" my-card">
+						<header class="w3-container w3-center my-header">
+							<h1>SerialPort</h1>
+						</header>
+
+						<div class="w3-container w3-margin">
+							<!-- Menu déroulant pour le choix du Baud Rate -->
+							<label for="select-baud">Speed :</label>
+							<select class="w3-select w3-border" id="select-baud" name="select-baud">
+								<option value="300">300</option>
+								<option value="1200">1200</option>
+								<option value="2400">2400</option>
+								<option value="4800">4800</option>
+								<option value="9600">9600</option>
+								<option value="19200">19200</option>
+								<option value="38400">38400</option>
+								<option value="57600">57600</option>
+								<option value="115200" selected>115200</option>
+							</select>
+
+							<div class="w3-bar w3-margin-top">
+								<button id="btn-connect" class="my-button w3-button w3-left w3-white w3-border w3-border-green w3-round-large">
+									Connect
+								</button>
+
+								<button id="btn-disconnect" class="my-button w3-button w3-white w3-border w3-border-red w3-round-large">
+									Close
+								</button>
+
+								<button id="btn-test" class="my-button w3-button w3-right w3-white w3-border w3-border-red w3-round-large">
+									Test
+								</button>
+
+
+							</div>
+
+							<div class="w3-panel w3-border w3-round-xlarge">
+								<h5>Status</h5>
+								<p><span id="port-status"></span></p>
+							</div>
+						</div>
+					</div>
+					<!-- end SerialPort -->
+				</article>
+
+				<article class="w3-third w3-container">
+					<!-- article Correcteur -->
+					<div class="my-card">
+						<header class="w3-container w3-center my-header">
+							<h1>Correction</h1>
+						</header>
+						<div class="w3-container">
+
+							<!-- DEBUT Type Correcteur -->
+							<div class="w3-panel w3-border">
+								<label>Type de Correction:</label>
+								<p class="w3-container w3-padding">
+									<input class="w3-radio" type="radio" name="theTypeC" value="P"/>
+									<label>Proportionnelle</label>
+
+									<input class="w3-radio" type="radio" name="theTypeC" value="I"/>
+									<label>Intégration</label>
+
+									<input class="w3-radio" type="radio" name="theTypeC" value="PI" checked="checked"/>
+									<label>Proportionelle-Intg</label> 
+								</p>
+							</div>
+							<!-- FIN Type Correcteur -->
+
+							<!-- DEBUT Correction Proportionnelle -->
+							<div class="w3-panel w3-border">
+								<p>
+									<label for="gainp">Gain Proportionnel:</label>
+									<input type="range" id="theGainP" name="gainp" step="1" min="1" max="10" value="1" style="width: 100%" />
+									
+									<div class="w3-row-padding">
+
+										<input class="w3-radio" type="radio" name="theScaleP" value="0.01"/>
+										<label>x0.01</label>
+
+										<input class="w3-radio" type="radio" name="theScaleP" value="0.1"/>
+										<label>x0.1</label>
+
+										<input class="w3-radio" type="radio" name="theScaleP" value="1" checked="checked"/>
+										<label>x1</label>
+
+										<input class="w3-radio" type="radio" name="theScaleP" value="10">
+										<label>x10</label>
+
+										<input class="w3-right my-edit-gain" id="theEditGainP" type="text" value="1" readonly/>
+									</div>
+								</p>
+							</div>
+							<!-- FIN Correction Proportionnelle -->
+
+							<!-- DEBUT Correction Integrale -->
+							<div class="w3-panel w3-border">
+								<p>
+									<label for="gainI">Gain Intégrateur:</label>
+									<input type="range" id="theGainI" name="gainI" step="1" min="1" max="10" value="1" style="width: 100%" />
+									<div class="w3-row-padding">
+										<input class="w3-radio" type="radio" name="theScaleI" value="0.01"/>
+										<label>x0.01</label>
+
+										<input class="w3-radio" type="radio" name="theScaleI" value="0.1"/>
+										<label>x0.1</label>
+
+										<input class="w3-radio" type="radio" name="theScaleI" value="1" checked="checked"/>
+										<label>x1</label>
+
+										<input class="w3-radio" type="radio" name="theScaleI" value="10">
+										<label>x10</label>
+
+										<input class="w3-right my-edit-gain" id="theEditGainI" type="text" value="1" readonly/>
+									</div>
+								</p>
+							</div>
+							<!-- FIN Correction Integrale -->
+
+
+
+							<!-- DEBUT Periode Te -->
+							 <div class="w3-panel w3-border w3-padding">
+								<label>Période Te en &micro;s</label>
+								<input class="w3-input w3-border my-edit" id="theEditTe" type="text" value="10000"/>
+							 </div>
+							<!-- FIN Periode Te -->
+
+							<!-- DEBUT Btn submit-->
+							 <div class="w3-center w3-padding">
+								<button id="theBtnValidation" class="w3-button w3-white w3-border w3-border-red w3-round-large">Validation</button>
+							 </div>
+							 
+							<!-- FIN Btn submit-->
+
+						</div>
+					</div>
+					<!-- end Mesures -->
+				</article>
+
+				<article class="w3-third w3-container">
+					<!-- article Terminal -->
+					<div class="my-card">
+						<div class="w3-container w3-center w3-white">
+							<textarea id="terminal" class="w3-border w3-border-grey" readonly placeholder="datas here ..."></textarea>
+							<button id="btn-clear" class="my-button w3-margin w3-button w3-center w3-white w3-border w3-border-red w3-round-large">
+								Clear
+							</button>
+						</div>
+					</div>
+				</article>
+				<!-- end Terminal -->
+			</section>
+			<!-- -->
+		</main>
+		<!-- end main content -->
+		<!--  -->
+		<footer class="w3-container">
+			<p><i>&copy; A.DeCarvalho</i></p>
+		</footer>
+		<!---->
+		<script src="script.js"></script>
+	</body>
+</html>
+
